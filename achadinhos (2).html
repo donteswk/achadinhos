@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Achadinhos: títulos + busca Shopee</title>
+<style>
+:root{--bg:#f6f4f7;--card:#fff;--tx:#1f1a22;--mut:#7b7280;--pk:#d9366f;--pk2:#fbe4ed;--bd:#e9e3ec;--ok:#1f9d63;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141016;--card:#1e1822;--tx:#f3eef5;--mut:#a79bb0;--pk:#ff6b9d;--pk2:#3a2230;--bd:#2f2636;--ok:#47d18c}}
+:root[data-theme="dark"]{--bg:#141016;--card:#1e1822;--tx:#f3eef5;--mut:#a79bb0;--pk:#ff6b9d;--pk2:#3a2230;--bd:#2f2636;--ok:#47d18c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--bd);padding:12px 16px}
+header b{font-size:18px}header span{display:block;color:var(--mut);font-size:12px}
+main{max-width:640px;margin:0 auto;padding:16px}
+.pane{display:none}.pane.on{display:block}
+h2{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);margin:24px 0 8px}
+.pane>h2:first-child{margin-top:4px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-bottom:10px}
+.t{font-weight:600;font-size:16px;margin:0 0 10px}
+.sub{color:var(--mut);font-size:13px;margin:0 0 10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row select{flex:1;width:auto}.row input{min-width:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:8px 14px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer}
+.chip.on{background:var(--pk);border-color:var(--pk);color:#fff}
+input[type=text],textarea,select{width:100%;padding:12px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit;margin:0}
+textarea{resize:vertical;margin-bottom:8px}
+.btn{border:0;background:var(--pk2);color:var(--pk);padding:9px 13px;border-radius:11px;font:600 13px system-ui,sans-serif;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.main{background:var(--pk);color:#fff}
+.btn.full{width:100%;margin-top:12px;padding:14px;font-size:15px;border-radius:14px}
+.kw{display:flex;align-items:center;justify-content:space-between;gap:10px}
+small{color:var(--mut);word-break:break-all}
+.badge{font-size:11px;background:var(--pk2);color:var(--pk);padding:2px 8px;border-radius:999px;margin-left:6px;font-weight:600}
+.used{opacity:.6}
+.chk label{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--bd)}
+.chk label:last-child{border:0}.chk input{width:20px;height:20px;accent-color:var(--pk)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:9}
+nav button{flex:1;background:none;border:0;color:var(--mut);font:600 11px system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;cursor:pointer}
+nav button.on{color:var(--pk)}
+nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</head>
+<body>
+<header><b>Achadinhos 🎀</b><span>Títulos, produtos e resultados para o seu TikTok</span></header>
+<main>
+<section class="pane on" id="p0">
+<h2>Nicho</h2>
+<div class="chips" id="niches"></div>
+<input type="text" id="custom" placeholder="Ou digite o seu (ex.: tênis, maquiagem)" style="margin-top:10px">
+<button class="btn main full" id="go">Gerar títulos</button>
+<h2>Títulos para a capa</h2>
+<div id="titles"></div>
+<button class="btn" id="more">Ver outros títulos</button>
+<h2>Testar meu título</h2>
+<div class="card"><input type="text" id="tt" placeholder="Escreva um título para testar"><div id="tr" style="margin-top:10px"></div></div>
+<h2>Prompt da capa (IA)</h2>
+<div class="card">
+<p class="sub" id="pt">Toque em “Usar na capa” em um título.</p>
+<select id="sty" style="margin-bottom:8px"><option value="pink">Rosa + azul-marinho</option><option value="neutral">Neutro bege e branco</option><option value="bold">Colorido vibrante</option></select>
+<textarea id="pr" rows="8" readonly></textarea>
+<div class="row"><button class="btn main" data-c2="1">Copiar prompt</button><a class="btn" target="_blank" rel="noopener" href="https://chatgpt.com">ChatGPT ↗</a><a class="btn" target="_blank" rel="noopener" href="https://gemini.google.com">Gemini ↗</a></div>
+</div>
+</section>
+
+<section class="pane" id="p1">
+<h2>Buscar na Shopee</h2>
+<p class="sub">Ordene por mais vendidos e confira o “X vendidos” de cada produto.</p>
+<div class="row" id="sorts" style="margin-bottom:10px"></div>
+<div id="kws"></div>
+<h2>Checklist de produto</h2>
+<div class="card"><div class="chk" id="pc">
+<label><input type="checkbox"> Nota 4,7 ou mais</label>
+<label><input type="checkbox"> Muitos vendidos</label>
+<label><input type="checkbox"> Fotos de clientes nas avaliações</label>
+<label><input type="checkbox"> Loja bem avaliada</label>
+<label><input type="checkbox"> Frete e prazo razoáveis</label>
+<label><input type="checkbox"> Preço conferido hoje</label></div>
+<button class="btn" id="pk" style="margin-top:8px">Limpar marcas</button></div>
+<h2>Lista do carrossel</h2>
+<div class="card">
+<div class="row"><select id="cs"></select><button class="btn" id="nc">+ Novo</button><button class="btn" id="dc">Apagar</button></div>
+<input type="text" id="pn" placeholder="Nome do produto" style="margin-top:8px">
+<div class="row" style="margin-top:8px"><input type="text" id="pp" placeholder="Preço (opcional)" style="flex:1"><input type="text" id="pl" placeholder="Seu link de afiliado" style="flex:2"></div>
+<button class="btn main full" id="ap" style="margin-top:8px">Adicionar produto</button>
+<div id="li" style="margin-top:10px"></div>
+<div class="row"><button class="btn" id="cl">Copiar lista</button><button class="btn main" id="gr">Gerar roteiro</button><button class="btn main" id="gl">Gerar legenda</button></div>
+<textarea id="ro" rows="9" style="margin-top:10px" readonly></textarea>
+<button class="btn" data-c3="1">Copiar texto</button>
+</div>
+</section>
+
+<section class="pane" id="p2">
+<h2>Planejador da semana</h2>
+<div class="card">
+<p class="sub">Registre resultados para o planejador priorizar os seus melhores nichos.</p>
+<div class="row"><select id="wn"><option value="3">3 posts por semana</option><option value="5">5 posts por semana</option><option value="7">7 posts por semana</option></select><button class="btn main" id="wp">Montar semana</button></div>
+<div id="wk" style="margin-top:10px"></div>
+</div>
+<h2>Checklist de postagem</h2>
+<div class="card"><select id="ks" style="margin-bottom:8px"></select><div id="ckl"></div></div>
+<h2>Títulos já usados</h2>
+<div id="uh"></div>
+<button class="btn" id="uc">Limpar histórico</button>
+<h2>Datas do ano</h2>
+<div id="dt"></div>
+</section>
+
+<section class="pane" id="p3">
+<h2>Registrar resultado</h2>
+<div class="card">
+<input type="text" id="rt" placeholder="Título do carrossel">
+<div class="row" style="margin-top:8px"><input type="text" id="rn" placeholder="Nicho" style="flex:1"><input type="text" id="rv" inputmode="numeric" placeholder="Views" style="flex:1"></div>
+<div class="row" style="margin-top:8px"><input type="text" id="rk" inputmode="numeric" placeholder="Curtidas" style="flex:1"><input type="text" id="rc" inputmode="numeric" placeholder="Cliques" style="flex:1"></div>
+<button class="btn main full" id="ar" style="margin-top:8px">Salvar resultado</button>
+</div>
+<h2>Resumo</h2>
+<div id="rs"></div>
+<div id="rx"></div>
+</section>
+
+<section class="pane" id="p4">
+<h2>Backup</h2>
+<div class="card"><p class="sub">Salva listas, resultados, títulos usados e checklists em um arquivo. Importe de volta se limpar o Chrome ou trocar de celular.</p>
+<div class="row"><button class="btn main" id="bk">Baixar backup</button><label class="btn">Importar backup<input type="file" id="bi" accept=".json,application/json" style="display:none"></label></div></div>
+<h2>Sobre</h2>
+<div class="card"><p class="sub" style="margin:0">Os links abrem a busca da própria Shopee. Os dados ficam só neste aparelho. Confira sempre o preço antes de postar e use o aviso de publicidade nos posts com link de afiliado.</p></div>
+</section>
+</main>
+<nav>
+<button id="n0" class="on"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>Criar</button>
+<button id="n1"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>Produtos</button>
+<button id="n2"><svg viewBox="0 0 24 24"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2zM9 16l2 2 4-4"/></svg>Postar</button>
+<button id="n3"><svg viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>Resultados</button>
+<button id="n4"><svg viewBox="0 0 24 24"><path stroke-width="3" d="M5 12h.01M12 12h.01M19 12h.01"/></svg>Mais</button>
+</nav>
+<script>
+var N={
+"Casa":{vc:"sua casa",eu:"meu lar",it:"itens de casa",k:["almofada","manta de sofá","tapete felpudo","luminária","vaso decorativo","quadro decorativo","cortina","organizador"]},
+"Quarto":{vc:"seu quarto",eu:"meu quarto",it:"itens de quarto",k:["colcha cama","almofada laço","abajur","prateleira","espelho decorativo","varal de fotos","cabideiro","tapete quarto"]},
+"Cozinha":{vc:"sua cozinha",eu:"minha cozinha",it:"itens de cozinha",k:["organizador cozinha","pote hermético","jogo de facas","utensílios silicone","porta temperos","escorredor","air fryer acessórios","tábua de corte"]},
+"Organização":{vc:"sua rotina",eu:"minha casa",it:"organizadores",k:["organizador gaveta","caixa organizadora","cesto","gancho adesivo","porta objetos","organizador geladeira","organizador armário","etiquetas"]},
+"Moda feminina":{vc:"seu guarda-roupa",eu:"meu guarda-roupa",it:"looks",k:["vestido","conjunto feminino","cropped","calça wide leg","saia","body","blusa tricot","jaqueta feminina"]},
+"Moda masculina":{vc:"seu estilo",eu:"meu estilo",it:"looks masculinos",k:["camiseta oversized","bermuda","calça cargo","jaqueta masculina","boné","tênis masculino","relógio masculino","moletom"]},
+"Beleza":{vc:"sua nécessaire",eu:"minha nécessaire",it:"itens de beleza",k:["skincare","base maquiagem","batom","esponja maquiagem","pincel maquiagem","prancha cabelo","organizador maquiagem","máscara facial"]},
+"Acessórios":{vc:"seu look",eu:"meu look",it:"acessórios",k:["bolsa feminina","brinco","colar","óculos de sol","relógio feminino","scrunchie","cinto","anel"]},
+"Pet":{vc:"seu pet",eu:"meu pet",it:"itens pet",k:["caminha pet","comedouro","brinquedo cachorro","coleira","roupa pet","arranhador gato","caixa de transporte pet","tapete higiênico"]},
+"Infantil":{vc:"seu filho",eu:"meu filho",it:"itens infantis",k:["brinquedo educativo","roupa infantil","mochila infantil","organizador de brinquedos","lancheira","fantasia infantil","kit papelaria infantil","tapete infantil"]},
+"Tech":{vc:"seu setup",eu:"meu setup",it:"gadgets",k:["fone bluetooth","suporte celular","carregador","luz led","mouse pad","teclado","caixa de som","webcam"]},
+"Fitness":{vc:"seu treino",eu:"meu treino",it:"itens de treino",k:["legging","top fitness","garrafa térmica","elástico exercício","tapete yoga","corda de pular","luva de treino","bolsa academia"]}
+};
+var T=[
+["garimpo da Shopee que transformaram {eu}","eu"],
+["achados da Shopee pra {vc}","vc"],
+["top achadinhos da Shopee para {vc}","vc"],
+["parece de luxo, mas é da Shopee","-"],
+["{it} que parecem caros, mas são da Shopee","it"],
+["tudo que você precisa pra {vc} na Shopee","vc"],
+["achadinhos da Shopee até R$ 30","-"],
+["{it} da Shopee que valem cada centavo","it"],
+["o que eu comprei na Shopee pra {vc}","vc"],
+["{it} virais da Shopee que eu testei","it"],
+["não compre nada pra {vc} sem ver isso","vc"],
+["salva esse post: {it} baratinhos da Shopee","it"],
+["a Shopee salvou {eu}","eu"],
+["{it} da Shopee que ninguém conta","it"],
+["tudo isso é da Shopee e custou pouco","-"],
+["{it} da Shopee: eu testei e aprovei","it"],
+["você precisa conhecer esses achados pra {vc}","vc"],
+["mais vendidos da Shopee em {it}","it"]
+];
+var TC=[
+["achadinhos de {x} da Shopee que valem cada centavo"],
+["top achadinhos de {x} da Shopee"],
+["achados de {x} na Shopee até R$ 30"],
+["{x}: achadinhos da Shopee que parecem caros"],
+["achadinhos virais de {x} da Shopee que eu testei"],
+["salva esse post: achadinhos de {x} baratinhos da Shopee"],
+["o que eu comprei de {x} na Shopee e aprovei"],
+["mais vendidos da Shopee em {x}"],
+["{x}: eu testei os achadinhos da Shopee e aprovei"],
+["tudo que você precisa de {x} na Shopee"],
+["não compre {x} sem ver esses achadinhos da Shopee"],
+["parece de luxo, mas é de {x} da Shopee"]
+];
+var SC={"Casa":"a cozy modern living room with a cream sofa, soft throw blanket, decorative pillows and warm lighting","Quarto":"a dreamy bedroom with a tufted headboard, soft bedding, a bedside lamp and a floating shelf","Cozinha":"a bright organized kitchen with clean countertops, jars, utensils and plants","Organização":"a tidy home corner with baskets, boxes and labeled containers","Moda feminina":"a stylish walk-in closet with trendy outfits on hangers, bags and shoes","Moda masculina":"a modern wardrobe corner with casual men's outfits, sneakers and accessories","Beleza":"an elegant vanity table with makeup, skincare bottles and a mirror","Acessórios":"a flat lay of trendy accessories: bags, earrings, necklaces and sunglasses on a soft surface","Pet":"a cozy pet corner with a soft pet bed, toys and a happy dog or cat","Infantil":"a cheerful kids' room with toys, a soft rug and colorful decor","Tech":"a clean desk setup with a keyboard, mouse pad, speaker and LED lights","Fitness":"a bright home workout corner with a yoga mat, resistance bands and a water bottle"};
+var ST={pink:"soft pink, cream and navy blue color palette, small navy bow motifs",neutral:"warm neutral beige, white and wood tones, minimal and elegant",bold:"vibrant, colorful and playful color palette"};
+var title="";
+var sel="Casa",seed=0,cur=null;
+var el=function(i){return document.getElementById(i)};
+function chips(){var h="";Object.keys(N).forEach(function(n){h+='<button class="chip'+(n===sel&&!el("custom").value.trim()?" on":"")+'" data-n="'+n+'">'+n+'</button>'});el("niches").innerHTML=h}
+el("niches").addEventListener("click",function(e){var n=e.target.getAttribute("data-n");if(n){sel=n;el("custom").value="";chips()}});
+el("custom").addEventListener("input",chips);
+function info(){var c=el("custom").value.trim();if(c)return{custom:1,it:c,k:[c,c+" barato",c+" viral",c+" mais vendido"]};var d=N[sel];return{custom:0,vc:d.vc,eu:d.eu,it:d.it,k:d.k}}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function shop(k,s){return"https://shopee.com.br/search?keyword="+encodeURIComponent(k)+(s?"&sortBy="+s:"")}
+function render(){cur=info();var list=cur.custom?TC:T,all=list.map(function(t){var x=t[0].replace("{eu}",cur.eu).replace("{vc}",cur.vc).replace("{it}",cur.it).replace("{x}",cur.it);return x.charAt(0).toLowerCase()+x.slice(1)});
+ var av=all.filter(function(x){return U.indexOf(x)<0});if(av.length<3)av=all;var n=av.length,h="";
+ for(var i=0;i<Math.min(6,n);i++){var x=av[(seed*6+i)%n],u=U.indexOf(x)>=0;
+  h+='<div class="card'+(u?" used":"")+'"><p class="t">'+esc(x)+(u?'<span class="badge">usado</span>':"")+'</p><div class="row"><button class="btn" data-c="'+esc(x)+'">Copiar</button><button class="btn main" data-u="'+esc(x)+'">Usar na capa</button><button class="btn" data-t="'+esc(x)+'">Já usei</button></div></div>'}
+ el("titles").innerHTML=h;if(!el("sorts").getAttribute("data-s"))el("sorts").setAttribute("data-s","sales");drawKw();mkPrompt()}
+function drawKw(){
+ var s=el("sorts").getAttribute("data-s")||"sales",sorts=[["Mais vendidos","sales"],["Relevantes",""],["Novidades","ctime"]],h="";
+ sorts.forEach(function(x){h+='<button class="chip'+(x[1]===s?" on":"")+'" data-s="'+x[1]+'">'+x[0]+'</button>'});el("sorts").innerHTML=h;
+ var k="";cur.k.forEach(function(w){k+='<div class="card kw"><b>'+esc(w)+'</b><span class="row"><button class="btn" data-c="'+esc(w)+'">Copiar</button><a class="btn main" target="_blank" rel="noopener" href="'+shop(w,s)+'">Abrir na Shopee ↗</a></span></div>'});el("kws").innerHTML=k}
+el("sorts").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;el("sorts").setAttribute("data-s",b.getAttribute("data-s"));drawKw()});
+el("go").addEventListener("click",function(){seed=0;title="";el("pt").textContent="Toque em “Usar na capa” em um título.";render()});
+el("more").addEventListener("click",function(){seed++;render()});
+function cp(e){var c=e.target.getAttribute("data-c");if(!c)return;var b=e.target;
+ function ok(){b.textContent="Copiado ✓"}
+ try{navigator.clipboard.writeText(c).then(ok,function(){fb(c);ok()})}catch(x){fb(c);ok()}}
+el("titles").addEventListener("click",cp);el("kws").addEventListener("click",cp);
+function fb(t){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(x){}document.body.removeChild(a)}
+function copyTxt(c,b){function ok(){b.textContent="Copiado ✓"}try{navigator.clipboard.writeText(c).then(ok,function(){fb(c);ok()})}catch(x){fb(c);ok()}}
+function mkPrompt(){var c=info(),sc=c.custom?"a stylish, realistic scene about "+c.it+" with a pleasant setting":SC[sel];
+ el("pr").value="Create a vertical 9:16 photorealistic image for a TikTok carousel cover: "+sc+". "+ST[el("sty").value]+". Warm, soft lighting, high quality, clean composition with empty space in the upper third. Add the text \""+(title||"(escolha um título)")+"\" in the upper area, in large, bold, easy-to-read navy blue typography (the first word in a heavier font), with small spark lines and a bow icon next to it. Keep the text exactly as written, in Brazilian Portuguese, with correct spelling and accents."}
+el("titles").addEventListener("click",function(e){var u=e.target.getAttribute("data-u");if(u)useTitle(u)});
+el("sty").addEventListener("change",mkPrompt);
+document.addEventListener("click",function(e){if(e.target.getAttribute&&e.target.getAttribute("data-c2"))copyTxt(el("pr").value,e.target)});
+var L={c:{"Carrossel 1":[]},a:"Carrossel 1"};
+try{var sv0=JSON.parse(localStorage.getItem("ach_l")||"null");if(sv0&&sv0.c&&sv0.c[sv0.a])L=sv0}catch(x){}
+function sv(){try{localStorage.setItem("ach_l",JSON.stringify(L))}catch(x){}}
+function dl(){var h="";Object.keys(L.c).forEach(function(n){h+='<option'+(n===L.a?" selected":"")+'>'+esc(n)+'</option>'});el("cs").innerHTML=h;
+ var g="";L.c[L.a].forEach(function(p,i){g+='<div class="card kw"><span><b>'+esc(p.n)+'</b>'+(p.p?" · "+esc(p.p):"")+(p.l?'<br><small>'+esc(p.l)+'</small>':"")+'</span><button class="btn" data-r="'+i+'">Remover</button></div>'});
+ el("li").innerHTML=g||'<p class="sub">Nenhum produto ainda.</p>';ck()}
+el("cs").addEventListener("change",function(){L.a=el("cs").value;sv();dl()});
+el("nc").addEventListener("click",function(){var n=(prompt("Nome do carrossel:")||"").trim();if(!n||L.c[n])return;L.c[n]=[];L.a=n;sv();dl()});
+el("dc").addEventListener("click",function(){if(!confirm("Apagar este carrossel e a lista dele?"))return;delete L.c[L.a];var k=Object.keys(L.c);if(!k.length){L.c["Carrossel 1"]=[];k=["Carrossel 1"]}L.a=k[0];sv();dl()});
+el("ap").addEventListener("click",function(){var n=el("pn").value.trim();if(!n)return;L.c[L.a].push({n:n,p:el("pp").value.trim(),l:el("pl").value.trim()});el("pn").value="";el("pp").value="";el("pl").value="";sv();dl()});
+el("li").addEventListener("click",function(e){var r=e.target.getAttribute("data-r");if(r===null)return;L.c[L.a].splice(+r,1);sv();dl()});
+el("cl").addEventListener("click",function(e){var t=L.a+"\n"+L.c[L.a].map(function(p,i){return (i+1)+". "+p.n+(p.p?" - "+p.p:"")+(p.l?"\n"+p.l:"")}).join("\n");copyTxt(t,e.target)});
+function useTitle(u){show(0);title=u;el("rt").value=u;el("rn").value=el("custom").value.trim()||sel;el("pt").textContent="Título escolhido: “"+u+"”";mkPrompt();el("pr").scrollIntoView({behavior:"smooth",block:"center"})}
+var HT={"Casa":["decoracaodecasa","casaorganizada","decoracao"],"Quarto":["decoracaodequarto","quartodossonhos","quartofeminino"],"Cozinha":["cozinha","utensiliosdecozinha","casaorganizada"],"Organização":["organizacao","casaorganizada","organizador"],"Moda feminina":["modafeminina","look","modabarata"],"Moda masculina":["modamasculina","lookmasculino","estilo"],"Beleza":["beleza","maquiagem","skincare"],"Acessórios":["acessorios","bolsas","semijoias"],"Pet":["pet","cachorro","gato"],"Infantil":["infantil","maternidade","brinquedos"],"Tech":["tecnologia","gadgets","setup"],"Fitness":["fitness","treino","academia"]};
+el("gr").addEventListener("click",function(){var it=L.c[L.a];if(!it.length){el("ro").value="Adicione produtos na lista primeiro.";return}
+ var H=["Olha esse achado","Tem que ter","Esse eu amei","Queridinho da Shopee","Não esperava por esse"];
+ var t="Slide 1 (capa): "+(title||"(escolha um título na capa)");
+ it.forEach(function(p,i){t+="\n\nSlide "+(i+2)+": "+H[i%H.length]+" — "+p.n+(p.p?" por "+p.p:"")+"\nTexto na tela: "+p.n+(p.p?" | "+p.p:"")+" | link na bio"});
+ t+="\n\nSlide "+(it.length+2)+" (final): Gostou? Salva esse post e segue pra mais achadinhos! Link de todos os produtos na bio 🎀";el("ro").value=t});
+el("gl").addEventListener("click",function(){var c=info(),w=c.custom?[c.it.toLowerCase().replace(/[^a-z0-9áàâãéêíóôõúç]/g,"")]:HT[sel];
+ var tg=["achadinhosdashopee","shopee","shopeebrasil","achadinhos","comprinhas"].concat(w).map(function(x){return "#"+x}).join(" ");
+ el("ro").value=(title||"Achadinhos da Shopee")+" 🎀\n\nSalva esse post pra não perder e segue pra mais achadinhos! Link dos produtos na bio.\n\n"+tg});
+document.addEventListener("click",function(e){var t=e.target;if(!t.getAttribute)return;if(t.getAttribute("data-c3"))copyTxt(el("ro").value,t);
+ if(t.closest&&t.closest("#dt,#tr")){var c=t.getAttribute("data-c"),u=t.getAttribute("data-u");if(c)copyTxt(c,t);if(u)useTitle(u)}});
+var R=[];try{var r0=JSON.parse(localStorage.getItem("ach_r")||"[]");if(Array.isArray(r0))R=r0}catch(x){}
+function sr(){try{localStorage.setItem("ach_r",JSON.stringify(R))}catch(x){}}
+function nm(x){return parseInt(String(x).replace(/\D/g,""),10)||0}
+function dr(){var g={},tv=0,tk=0,tc=0,best=null;R.forEach(function(r){var k=r.n||"?";g[k]=g[k]||{s:0,q:0};g[k].s+=r.v;g[k].q++;tv+=r.v;tk+=r.k;tc+=r.c;if(!best||r.v>best.v)best=r});
+ var s="";if(R.length){var bn=Object.keys(g).sort(function(a,b){return g[b].s/g[b].q-g[a].s/g[a].q})[0];
+ s='<p class="sub" style="margin:0 0 8px">Melhor nicho (média de views): <b>'+esc(bn)+'</b> · '+Math.round(g[bn].s/g[bn].q)+'<br>Título com mais views: <b>'+esc(best.t)+'</b> · '+best.v+(tv?'<br>Curtidas por view: '+(tk/tv*100).toFixed(1)+'% · Cliques por view: '+(tc/tv*100).toFixed(1)+'%':"")+'</p>'}
+ el("rs").innerHTML=s;var h="";R.forEach(function(r,i){h+='<div class="card kw"><span><b>'+esc(r.t||"(sem título)")+'</b><br><small>'+esc(r.n||"")+' · '+r.v+' views · '+r.k+' curtidas · '+r.c+' cliques</small></span><button class="btn" data-x="'+i+'">Remover</button></div>'});el("rx").innerHTML=h}
+el("ar").addEventListener("click",function(){var t=el("rt").value.trim();if(!t&&!el("rv").value.trim())return;R.push({t:t,n:el("rn").value.trim(),v:nm(el("rv").value),k:nm(el("rk").value),c:nm(el("rc").value)});["rv","rk","rc"].forEach(function(i){el(i).value=""});sr();dr()});
+el("rx").addEventListener("click",function(e){var i=e.target.getAttribute("data-x");if(i===null)return;R.splice(+i,1);sr();dr()});
+function nth(y,m,wd,n){var k=(wd-new Date(y,m,1).getDay()+7)%7;return new Date(y,m,1+k+7*(n-1))}
+function fmt(d){return ("0"+d.getDate()).slice(-2)+"/"+("0"+(d.getMonth()+1)).slice(-2)}
+var EV=[["Dia da Mulher",function(y){return new Date(y,2,8)},["presentes da Shopee pro Dia da Mulher até R$ 50","mimos da Shopee que toda mulher quer ganhar"]],
+["Dia das Mães",function(y){return nth(y,4,0,2)},["presentes de Dia das Mães da Shopee até R$ 50","presentes pra mãe que parecem caros, mas são da Shopee"]],
+["Dia dos Namorados",function(y){return new Date(y,5,12)},["presentes de Dia dos Namorados da Shopee até R$ 50","achadinhos da Shopee pro date perfeito"]],
+["Dia dos Pais",function(y){return nth(y,7,0,2)},["presentes de Dia dos Pais da Shopee baratinhos","ideias de presente pro pai que ele vai amar"]],
+["Dia das Crianças",function(y){return new Date(y,9,12)},["presentes de Dia das Crianças da Shopee até R$ 40","brinquedos da Shopee que as crianças amam"]],
+["Black Friday",function(y){return nth(y,10,5,4)},["achadinhos da Shopee pra aproveitar a Black Friday","o que vale comprar na Black Friday da Shopee"]],
+["Natal",function(y){return new Date(y,11,25)},["decoração de Natal da Shopee que parece de luxo","achadinhos de Natal da Shopee até R$ 30"]],
+["Réveillon",function(y){return new Date(y,11,31)},["decoração de Réveillon da Shopee","looks de Réveillon da Shopee até R$ 60"]],
+["Volta às aulas",function(y){return new Date(y,0,26)},["achadinhos da Shopee pra volta às aulas","papelaria fofa da Shopee pra começar o ano"]]];
+function datas(){var n=new Date();n=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+ var r=EV.map(function(e){var d=e[1](n.getFullYear());if(d<n)d=e[1](n.getFullYear()+1);return{n:e[0],d:d,i:e[2],k:Math.round((d-n)/864e5)}}).sort(function(a,b){return a.k-b.k});
+ var h="";r.forEach(function(x){var st=x.k<=21?"🔥 comece a postar agora":"comece a postar em "+fmt(new Date(x.d.getTime()-21*864e5));
+ h+='<div class="card"><p class="t">'+x.n+' · '+fmt(x.d)+'</p><p class="sub" style="margin:0 0 8px">em '+x.k+' dias · '+st+'</p>';
+ x.i.forEach(function(t){h+='<p style="margin:0 0 6px">'+esc(t)+'</p><div class="row" style="margin-bottom:8px"><button class="btn" data-c="'+esc(t)+'">Copiar</button><button class="btn main" data-u="'+esc(t)+'">Usar na capa</button></div>'});h+='</div>'});el("dt").innerHTML=h}
+el("bk").addEventListener("click",function(){var b=new Blob([JSON.stringify({L:L,R:R,U:U,C:C})],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="backup-achadinhos.json";document.body.appendChild(a);a.click();document.body.removeChild(a)});
+el("bi").addEventListener("change",function(e){var f=e.target.files[0];if(!f)return;var fr=new FileReader();fr.onload=function(){try{var d=JSON.parse(fr.result);if(!d.L||!d.L.c||!d.L.c[d.L.a]||!Array.isArray(d.R))throw 1;L=d.L;R=d.R;if(Array.isArray(d.U))U=d.U;if(d.C)C=d.C;sv();sr();su();try{localStorage.setItem("ach_k",JSON.stringify(C))}catch(x){}dl();dr();render();uh();alert("Backup importado!")}catch(x){alert("Esse arquivo não parece ser um backup do Achadinhos.")}};fr.readAsText(f)});
+function show(n){for(var i=0;i<5;i++){el("p"+i).classList.toggle("on",i===n);el("n"+i).classList.toggle("on",i===n)}window.scrollTo(0,0)}
+[0,1,2,3,4].forEach(function(i){el("n"+i).addEventListener("click",function(){show(i)})});
+var U=[];try{var u0=JSON.parse(localStorage.getItem("ach_u")||"[]");if(Array.isArray(u0))U=u0}catch(x){}
+function su(){try{localStorage.setItem("ach_u",JSON.stringify(U))}catch(x){}}
+function uh(){var h="";U.forEach(function(t,i){h='<div class="card kw"><span>'+esc(t)+'</span><button class="btn" data-ur="'+i+'">Remover</button></div>'+h});el("uh").innerHTML=h||'<p class="sub">Nenhum título marcado como usado.</p>'}
+el("uc").addEventListener("click",function(){if(U.length&&confirm("Limpar o histórico de títulos usados?")){U=[];su();uh();render()}});
+document.addEventListener("click",function(e){var t=e.target;if(!t.getAttribute)return;var a=t.getAttribute("data-t"),b=t.getAttribute("data-ur"),w=t.getAttribute("data-w");
+ if(a){var i=U.indexOf(a);if(i<0)U.push(a);else U.splice(i,1);su();uh();render()}
+ if(b!==null){U.splice(+b,1);su();uh();render()}
+ if(w){sel=w;el("custom").value="";chips();seed=0;render();show(0)}});
+el("ar").addEventListener("click",function(){var t=el("rt").value.trim();if(t&&U.indexOf(t)<0){U.push(t);su();uh();render()}});
+el("tt").addEventListener("input",function(){var v=el("tt").value.trim(),h="";
+ if(v){var n=v.length,ln=Math.ceil(n/18),sg=v,F=[[/^salva esse post:\s*/i,""],[/\bda Shopee\b/i,"Shopee"],[/\s+que (parecem|valem|eu|ninguém)[^,]*$/i,""],[/\s+cada centavo/i,""]];
+  for(var i=0;i<F.length&&sg.length>45;i++)sg=sg.replace(F[i][0],F[i][1]);
+  var ok=n<=45,md=n<=60;
+  h='<p class="sub" style="margin:0 0 6px">'+n+' caracteres · cerca de '+ln+' linhas na capa</p><p style="margin:0 0 8px"><b style="color:'+(ok?"var(--ok)":md?"var(--pk)":"#d33")+'">'+(ok?"Bom tamanho para a capa":md?"Um pouco longo: fica pequeno na capa":"Longo demais: a letra vai ficar minúscula")+'</b></p>';
+  if(sg!==v&&sg.length>3)h+='<p style="margin:0 0 6px">Versão mais curta: <b>'+esc(sg)+'</b> ('+sg.length+')</p><div class="row"><button class="btn" data-c="'+esc(sg)+'">Copiar</button><button class="btn main" data-u="'+esc(sg)+'">Usar na capa</button></div>';
+  else h+='<div class="row"><button class="btn main" data-u="'+esc(v)+'">Usar na capa</button></div>'}
+ el("tr").innerHTML=h});
+var NN=Object.keys(N),DY=["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"];
+el("wp").addEventListener("click",function(){var k=+el("wn").value,g={};R.forEach(function(r){if(N[r.n]){g[r.n]=g[r.n]||{s:0,q:0};g[r.n].s+=r.v;g[r.n].q++}});
+ var rk=Object.keys(g).sort(function(a,b){return g[b].s/g[b].q-g[a].s/g[a].q}).slice(0,3),pool=rk.concat(NN.filter(function(n){return rk.indexOf(n)<0})),h="";
+ for(var i=0;i<k;i++){var n=pool[i%pool.length];h+='<div class="card kw"><span><b>'+DY[Math.floor(i*7/k)]+'</b> · '+esc(n)+(rk.indexOf(n)>=0?'<span class="badge">seu melhor</span>':"")+'</span><button class="btn" data-w="'+esc(n)+'">Abrir</button></div>'}
+ el("wk").innerHTML=h});
+var CK=["Capa pronta","Slides prontos","Legenda e hashtags","Link de afiliado em cada produto","Aviso de publicidade (#publi)","Postado"],C={};
+try{C=JSON.parse(localStorage.getItem("ach_k")||"{}")||{}}catch(x){}
+function ck(){var h="";Object.keys(L.c).forEach(function(n){h+='<option'+(n===L.a?" selected":"")+'>'+esc(n)+'</option>'});el("ks").innerHTML=h;
+ var a=C[L.a]||[],g="",d=0;CK.forEach(function(t,i){if(a[i])d++;g+='<label><input type="checkbox" data-k="'+i+'"'+(a[i]?" checked":"")+'> '+t+'</label>'});
+ el("ckl").innerHTML='<p class="sub">'+d+' de '+CK.length+' etapas concluídas</p><div class="chk">'+g+'</div>'}
+el("ks").addEventListener("change",function(){L.a=el("ks").value;sv();dl()});
+el("ckl").addEventListener("change",function(e){var i=e.target.getAttribute("data-k");if(i===null)return;var a=C[L.a]=C[L.a]||[];a[+i]=e.target.checked;try{localStorage.setItem("ach_k",JSON.stringify(C))}catch(x){}ck()});
+el("pk").addEventListener("click",function(){Array.prototype.forEach.call(el("pc").querySelectorAll("input"),function(i){i.checked=false})});
+chips();dl();dr();datas();uh();render();show(0);
+</script>
+</body>
+</html>
