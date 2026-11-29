@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Achadinhos: títulos + busca Shopee</title>
+<style>
+:root{--bg:#fff7fa;--card:#fff;--tx:#2a1a22;--mut:#7a6670;--pk:#e0457b;--pk2:#fde1ec;--bd:#f3cddb;--nv:#1b2a5c;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1217;--card:#261b21;--tx:#f6e9ef;--mut:#b99ca9;--pk:#ff7aa8;--pk2:#3a2430;--bd:#4a2f3c;--nv:#aab8ff}}
+:root[data-theme="dark"]{--bg:#1a1217;--card:#261b21;--tx:#f6e9ef;--mut:#b99ca9;--pk:#ff7aa8;--pk2:#3a2430;--bd:#4a2f3c;--nv:#aab8ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.4}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:24px;margin:8px 0 4px;color:var(--nv)}
+.sub{color:var(--mut);margin:0 0 16px;font-size:14px}
+h2{font-size:15px;margin:20px 0 8px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:8px 14px;border-radius:999px;font-size:14px;cursor:pointer}
+.chip.on{background:var(--pk);border-color:var(--pk);color:#fff}
+input[type=text]{width:100%;padding:12px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.t{font-weight:600;font-size:16px;margin:0 0 8px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:0;background:var(--pk2);color:var(--pk);padding:8px 12px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.main{background:var(--pk);color:#fff}
+.main-btn{width:100%;padding:13px;border:0;border-radius:12px;background:var(--pk);color:#fff;font-size:16px;font-weight:700;margin-top:12px;cursor:pointer}
+.kw{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.kw b{font-size:15px}
+.note{font-size:12px;color:var(--mut);margin-top:16px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>Achadinhos da Shopee 🎀</h1>
+<p class="sub">Escolha o nicho, pegue ideias de título para a capa e abra a Shopee já ordenada pelos mais vendidos.</p>
+
+<h2>1. Nicho</h2>
+<div class="chips" id="niches"></div>
+<div style="margin-top:10px"><input type="text" id="custom" placeholder="Ou escreva o seu (ex.: tênis, maquiagem, bolsas)"></div>
+
+<button class="main-btn" id="go">Gerar ideias de título</button>
+
+<div id="out" class="hide">
+<h2>2. Títulos para a capa</h2>
+<div id="titles"></div>
+<button class="btn" id="more" style="margin-top:4px">🔄 Gerar outros</button>
+
+<h2>3. Buscar produtos na Shopee</h2>
+<div class="row" style="margin-bottom:10px" id="sorts"></div>
+<div id="kws"></div>
+</div>
+
+<p class="note">Se a Shopee pedir login, entre na sua conta ou toque em “Copiar” e cole a palavra na busca do app da Shopee (lá, escolha o filtro “Mais vendidos”). Os links abrem a busca da própria Shopee. Ela mostra “X vendidos” em cada produto: use isso para escolher o que entra no carrossel. Os rankings em si não são lidos por esta página.</p>
+</main>
+
+<script>
+var N={
+"Casa":{vc:"sua casa",eu:"meu lar",it:"itens de casa",k:["almofada","manta de sofá","tapete felpudo","luminária","vaso decorativo","quadro decorativo","cortina","organizador"]},
+"Quarto":{vc:"seu quarto",eu:"meu quarto",it:"itens de quarto",k:["colcha cama","almofada laço","abajur","prateleira","espelho decorativo","varal de fotos","cabideiro","tapete quarto"]},
+"Cozinha":{vc:"sua cozinha",eu:"minha cozinha",it:"itens de cozinha",k:["organizador cozinha","pote hermético","jogo de facas","utensílios silicone","porta temperos","escorredor","air fryer acessórios","tábua de corte"]},
+"Organização":{vc:"sua rotina",eu:"minha casa",it:"organizadores",k:["organizador gaveta","caixa organizadora","cesto","gancho adesivo","porta objetos","organizador geladeira","organizador armário","etiquetas"]},
+"Moda feminina":{vc:"seu guarda-roupa",eu:"meu guarda-roupa",it:"looks",k:["vestido","conjunto feminino","cropped","calça wide leg","saia","body","blusa tricot","jaqueta feminina"]},
+"Moda masculina":{vc:"seu estilo",eu:"meu estilo",it:"looks masculinos",k:["camiseta oversized","bermuda","calça cargo","jaqueta masculina","boné","tênis masculino","relógio masculino","moletom"]},
+"Beleza":{vc:"sua nécessaire",eu:"minha nécessaire",it:"itens de beleza",k:["skincare","base maquiagem","batom","esponja maquiagem","pincel maquiagem","prancha cabelo","organizador maquiagem","máscara facial"]},
+"Acessórios":{vc:"seu look",eu:"meu look",it:"acessórios",k:["bolsa feminina","brinco","colar","óculos de sol","relógio feminino","scrunchie","cinto","anel"]},
+"Pet":{vc:"seu pet",eu:"meu pet",it:"itens pet",k:["caminha pet","comedouro","brinquedo cachorro","coleira","roupa pet","arranhador gato","caixa de transporte pet","tapete higiênico"]},
+"Infantil":{vc:"seu filho",eu:"meu filho",it:"itens infantis",k:["brinquedo educativo","roupa infantil","mochila infantil","organizador de brinquedos","lancheira","fantasia infantil","kit papelaria infantil","tapete infantil"]},
+"Tech":{vc:"seu setup",eu:"meu setup",it:"gadgets",k:["fone bluetooth","suporte celular","carregador","luz led","mouse pad","teclado","caixa de som","webcam"]},
+"Fitness":{vc:"seu treino",eu:"meu treino",it:"itens de treino",k:["legging","top fitness","garrafa térmica","elástico exercício","tapete yoga","corda de pular","luva de treino","bolsa academia"]}
+};
+var T=[
+["garimpo da Shopee que transformaram {eu}","eu"],
+["achados da Shopee pra {vc}","vc"],
+["top achadinhos da Shopee para {vc}","vc"],
+["parece de luxo, mas é da Shopee","-"],
+["{it} que parecem caros, mas são da Shopee","it"],
+["tudo que você precisa pra {vc} na Shopee","vc"],
+["achadinhos da Shopee até R$ 30","-"],
+["{it} da Shopee que valem cada centavo","it"],
+["o que eu comprei na Shopee pra {vc}","vc"],
+["{it} virais da Shopee que eu testei","it"],
+["não compre nada pra {vc} sem ver isso","vc"],
+["salva esse post: {it} baratinhos da Shopee","it"],
+["a Shopee salvou {eu}","eu"],
+["{it} da Shopee que ninguém conta","it"],
+["tudo isso é da Shopee e custou pouco","-"],
+["{it} da Shopee: eu testei e aprovei","it"],
+["você precisa conhecer esses achados pra {vc}","vc"],
+["mais vendidos da Shopee em {it}","it"]
+];
+var sel="Casa",seed=0,cur=null;
+var el=function(i){return document.getElementById(i)};
+function chips(){var h="";Object.keys(N).forEach(function(n){h+='<button class="chip'+(n===sel&&!el("custom").value.trim()?" on":"")+'" data-n="'+n+'">'+n+'</button>'});el("niches").innerHTML=h}
+el("niches").addEventListener("click",function(e){var n=e.target.getAttribute("data-n");if(n){sel=n;el("custom").value="";chips()}});
+el("custom").addEventListener("input",chips);
+function info(){var c=el("custom").value.trim();if(c)return{custom:1,it:c,k:[c,c+" barato",c+" feminino",c+" viral"]};var d=N[sel];return{custom:0,vc:d.vc,eu:d.eu,it:d.it,k:d.k}}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function shop(k,s){return"https://shopee.com.br/search?keyword="+encodeURIComponent(k)+(s?"&sortBy="+s:"")}
+function render(){
+ cur=info();var list=T.filter(function(t){return !cur.custom||t[1]==="it"||t[1]==="-"});
+ var n=list.length,out=[];for(var i=0;i<6;i++)out.push(list[(seed*6+i)%n]);
+ var h="";out.forEach(function(t){var s=t[0].replace("{eu}",cur.eu).replace("{vc}",cur.vc).replace("{it}",cur.it);s=s.charAt(0).toLowerCase()+s.slice(1);
+  h+='<div class="card"><p class="t">'+esc(s)+'</p><button class="btn" data-c="'+esc(s)+'">Copiar</button></div>'});
+ el("titles").innerHTML=h;
+ var sorts=[["Mais vendidos","sales"],["Relevantes",""],["Novidades","ctime"]];
+ if(!el("sorts").getAttribute("data-s"))el("sorts").setAttribute("data-s","sales");
+ drawKw();
+ el("out").classList.remove("hide")}
+function drawKw(){
+ var s=el("sorts").getAttribute("data-s")||"sales",sorts=[["Mais vendidos","sales"],["Relevantes",""],["Novidades","ctime"]],h="";
+ sorts.forEach(function(x){h+='<button class="chip'+(x[1]===s?" on":"")+'" data-s="'+x[1]+'">'+x[0]+'</button>'});el("sorts").innerHTML=h;
+ var k="";cur.k.forEach(function(w){k+='<div class="card kw"><b>'+esc(w)+'</b><span class="row"><button class="btn" data-c="'+esc(w)+'">Copiar</button><a class="btn main" target="_blank" rel="noopener" href="'+shop(w,s)+'">Abrir na Shopee ↗</a></span></div>'});el("kws").innerHTML=k}
+el("sorts").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;el("sorts").setAttribute("data-s",b.getAttribute("data-s"));drawKw()});
+el("go").addEventListener("click",function(){seed=0;render()});
+el("more").addEventListener("click",function(){seed++;render()});
+function cp(e){var c=e.target.getAttribute("data-c");if(!c)return;var b=e.target;
+ function ok(){b.textContent="Copiado ✓"}
+ try{navigator.clipboard.writeText(c).then(ok,function(){fb(c);ok()})}catch(x){fb(c);ok()}}
+el("titles").addEventListener("click",cp);el("kws").addEventListener("click",cp);
+function fb(t){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(x){}document.body.removeChild(a)}
+chips();
+</script>
+</body>
+</html>
